@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smokes Hub — Backlink Action Tracker</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0f1226;color:#e7e9f5;line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:30px 20px 70px}
+  header{text-align:center;padding:36px 22px;background:linear-gradient(135deg,#1a1f4d,#3a2f7a,#24243e);border-radius:22px;margin-bottom:22px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  header h1{font-size:1.9rem;font-weight:800}
+  header .sub{color:#b9bde0;margin-top:6px;font-size:.92rem}
+  h2{font-size:1.25rem;margin:30px 0 6px;color:#fff;border-left:4px solid #ffc107;padding-left:12px}
+  .lead{color:#b9bde0;font-size:.88rem;margin:0 0 12px 16px}
+  .box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 20px;margin:12px 0}
+  .diag{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:1.6rem;color:#ffc107;font-weight:800}
+  .stat span{font-size:.74rem;color:#b9bde0}
+  .prog{position:sticky;top:0;z-index:5;background:#141834;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;margin:14px 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .prog .txt{font-weight:700;font-size:.95rem}
+  .track{flex:1;min-width:160px;height:12px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#81c784);transition:width .3s}
+  table{width:100%;border-collapse:collapse;margin:6px 0;font-size:.85rem}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:middle}
+  th{color:#ffc107;font-weight:700;font-size:.78rem}
+  .tier-h{font-size:1.05rem;font-weight:800;margin:22px 0 4px;padding:8px 14px;border-radius:10px}
+  .t1{background:rgba(129,199,132,.14);color:#a5d6a7;border:1px solid rgba(129,199,132,.3)}
+  .t2{background:rgba(255,193,7,.12);color:#ffca28;border:1px solid rgba(255,193,7,.3)}
+  .t3{background:rgba(138,108,255,.14);color:#c3b1ff;border:1px solid rgba(138,108,255,.3)}
+  .tgt{font-weight:700;color:#fff}
+  .type{font-size:.72rem;color:#b9bde0}
+  .pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:700}
+  .free{background:rgba(76,175,80,.18);color:#81c784}
+  .paid{background:rgba(255,152,0,.18);color:#ffb74d}
+  .hi{color:#81c784;font-weight:700}.med{color:#ffca28}.lo{color:#9aa0c7}
+  select{background:#1b2044;color:#e7e9f5;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:5px 8px;font-size:.8rem;cursor:pointer}
+  select.done{background:#1f3a2a;border-color:#4caf50;color:#a5d6a7}
+  select.prog2{background:#3a341b;border-color:#ffb300;color:#ffca28}
+  tr.rowdone td{opacity:.55}
+  .note{background:linear-gradient(135deg,rgba(255,193,7,.1),rgba(255,152,0,.05));border:1px solid rgba(255,193,7,.3);border-radius:12px;padding:14px 18px;margin:14px 0;font-size:.9rem}
+  .foot{text-align:center;color:#8489b8;font-size:.8rem;margin-top:34px}
+  td .note-in{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#e7e9f5;padding:4px 7px;font-size:.78rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Smokes Hub — Backlink Action Tracker</h1>
+    <div class="sub">The authority-building plan · work top-to-bottom, Tier 1 first</div>
+  </header>
+
+  <h2>Why this matters</h2>
+  <div class="box">
+    <div class="diag">
+      <div class="stat"><b>10</b><span>Referring domains (you)</span></div>
+      <div class="stat"><b>125–911</b><span>Competitors' domains</span></div>
+      <div class="stat"><b>10</b><span>Authority Score /100</span></div>
+      <div class="stat"><b>Low</b><span>Spam score (clean ✓)</span></div>
+    </div>
+    <p style="margin-top:12px">Your on-page SEO is done and clean. The <strong>only</strong> thing keeping you below competitors is authority — you have 10 linking domains, they have 125–911. This tracker is the fix: earn relevant, trusted links over the coming weeks. <strong>Golden rule:</strong> relevance &gt; volume, and never buy cheap bulk/PBN links — your clean spam score is an asset.</p>
+  </div>
+
+  <div class="prog">
+    <span class="txt">Progress</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="txt" id="cnt">0 / 27 done</span>
+  </div>
+
+  <div id="tiers"></div>
+
+  <div class="note">💡 This HTML page tracks status <strong>while it's open</strong> (it resets if you reload). For permanent tracking that saves your edits, use the Excel version — this HTML is the easy-to-read companion.</div>
+
+  <div class="foot">Prepared for M Ahmad · Smokes Hub · 26 July 2026 · Data: Semrush + Moz + manual research</div>
+</div>
+
+<script>
+const data = [
+ ["T1","Vape Brothers (your sister store)","Reciprocal link","Free","Low","High","Add smokeshub links in relevant Vape Brothers pages and vice-versa. Same-owner, highly relevant."],
+ ["T1","Google Business Profile","Local listing","Free","Med","High","You have a Lahore location (Johar Town / Phase 6). Create GBP with exact NAP — strong local signal."],
+ ["T1","Trustpilot","Review platform","Free","Low","Med","Free business profile; invite real customers to review."],
+ ["T1","Trustindex.io","Review platform","Free","Low","Med","Competitors (vapestation, heavenvapors) are listed — add your store too."],
+ ["T1","Businesslist.pk","PK directory","Free","Low","Med","Free business listing with website link."],
+ ["T1","info.org.pk","PK directory","Free","Low","Med","Free Pakistan business directory listing."],
+ ["T1","rehbar.pk","PK directory","Free","Low","Med","Free local business listing."],
+ ["T1","findpk.com","PK directory","Free","Low","Med","Long-standing Pakistan directory."],
+ ["T1","pakbiz.com","PK directory","Free","Low","Low","Pakistan business directory listing."],
+ ["T1","phonebook.com.pk","PK directory","Free","Low","Low","Phonebook Pakistan free listing."],
+ ["T1","urdupoint.com (Business Directory)","PK directory","Free","Low","Med","High-traffic PK portal business directory."],
+ ["T1","pakistanies.com","PK directory","Free","Low","Low","Pakistan web directory / business listing."],
+ ["T1","promotepk.com","PK directory","Free","Low","Low","Yellow-pages style PK directory."],
+ ["T2","Facebook Business Page","Social profile","Free","Low","Med","Add website link; post products. Brand + referral traffic."],
+ ["T2","Instagram (business)","Social profile","Free","Low","Med","Link in bio to smokeshub.pk; post product reels."],
+ ["T2","TikTok","Social profile","Free","Med","Med","Bio link + short product/how-to videos (huge in PK)."],
+ ["T2","YouTube channel","Social + content","Free","High","High","'About' link + product review videos linking in description."],
+ ["T2","Pinterest (business)","Social profile","Free","Low","Low","Pin product images that link back to product pages."],
+ ["T2","e-cigarette-forum.com (ECF)","Vape community","Free","Med","Med","Suppliers/vendor section + profile link. Participate genuinely."],
+ ["T2","Reddit r/electronic_cigarette, r/vaping","Vape community","Free","Med","Low","Be a real member; link only where truly helpful."],
+ ["T2","More vape communities (like ecigssa.co.za)","Vape community","Free","Med","Med","One already links to you — find more forums and earn a mention."],
+ ["T2","Quora","Q&A","Free","Med","Low","Answer 'best vape shop in Pakistan / where to buy X' and link where relevant."],
+ ["T2","OLX Pakistan / Locanto.pk","Classifieds","Free","Low","Low","List products; brand + referral traffic."],
+ ["T3","Brand 'Where to Buy' / stockist pages","Authority link","Free","High","High","Ask Al Fakher / Oxbar / Elfbar / Vaporesso PK distributors to list you as an authorized reseller."],
+ ["T3","Guest posts (PK lifestyle/tech blogs)","Content link","Free/Paid","High","High","Write a useful article with a natural link back. Highly relevant = strong."],
+ ["T3","Local YouTube / IG vape reviewers","Influencer","Paid (product)","High","High","Send product for an honest review; ask for a link/bio mention."],
+ ["T3","Local press / PR feature","PR link","Free/Paid","High","Med","Pitch a local business story to a PK news/blog site."],
+];
+const tierMeta={T1:["Tier 1 — Foundational (do these first, all free)","t1"],T2:["Tier 2 — Social & Community (free, brand + links)","t2"],T3:["Tier 3 — Higher effort, higher reward","t3"]};
+const cont=document.getElementById('tiers');
+let n=0;
+function val(v){return v==="High"?'<span class="hi">High</span>':v==="Med"?'<span class="med">Med</span>':'<span class="lo">'+v+'</span>';}
+["T1","T2","T3"].forEach(t=>{
+  const h=document.createElement('div');h.className='tier-h '+tierMeta[t][1];h.textContent=tierMeta[t][0];cont.appendChild(h);
+  const box=document.createElement('div');box.className='box';
+  let rows='<table><tr><th>#</th><th>Target</th><th>Cost</th><th>Effort</th><th>Value</th><th>Notes / how</th><th>Status</th><th>Live link URL</th></tr>';
+  data.filter(d=>d[0]===t).forEach(d=>{
+    n++;const id='r'+n;
+    rows+=`<tr id="${id}">
+      <td>${n}</td>
+      <td><span class="tgt">${d[1]}</span><br><span class="type">${d[2]}</span></td>
+      <td><span class="pill ${d[3].includes('Paid')?'paid':'free'}">${d[3]}</span></td>
+      <td>${d[4]}</td><td>${val(d[5])}</td>
+      <td class="type">${d[6]}</td>
+      <td><select data-row="${id}" onchange="upd(this)"><option>Not started</option><option>In progress</option><option>Done</option></select></td>
+      <td><input class="note-in" placeholder="paste URL…"></td>
+    </tr>`;
+  });
+  rows+='</table>';box.innerHTML=rows;cont.appendChild(box);
+});
+const total=n;document.getElementById('cnt').textContent='0 / '+total+' done';
+function upd(sel){
+  const row=document.getElementById(sel.dataset.row);
+  sel.className=sel.value==='Done'?'done':sel.value==='In progress'?'prog2':'';
+  row.classList.toggle('rowdone',sel.value==='Done');
+  const done=[...document.querySelectorAll('select')].filter(s=>s.value==='Done').length;
+  document.getElementById('cnt').textContent=done+' / '+total+' done';
+  document.getElementById('fill').style.width=(done/total*100)+'%';
+}
+</script>
+</body>
+</html>
